@@ -1,0 +1,167 @@
+/* Container: panel + FAB share the same corner */
+.yt-notes-wrap {
+  position: fixed;
+  right: 16px;
+  bottom: 88px;
+  z-index: 9999;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  color: #f1f1f1;
+}
+
+.yt-notes-wrap--hidden {
+  display: none;
+}
+
+.yt-notes-panel {
+  width: min(360px, calc(100vw - 32px));
+  max-height: 45vh;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: rgba(15, 15, 15, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+.yt-notes-wrap--minimized .yt-notes-panel {
+  display: none;
+}
+
+.yt-notes-fab {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(15, 15, 15, 0.94);
+  color: #3ea6ff;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+
+.yt-notes-fab:hover {
+  filter: brightness(1.12);
+  border-color: rgba(62, 166, 255, 0.45);
+}
+
+.yt-notes-fab:active {
+  transform: scale(0.96);
+}
+
+.yt-notes-fab:focus-visible {
+  outline: 2px solid rgba(62, 166, 255, 0.7);
+  outline-offset: 2px;
+}
+
+.yt-notes-wrap--minimized .yt-notes-fab {
+  display: flex;
+}
+
+.yt-notes-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.yt-notes-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.yt-notes-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.yt-notes-status {
+  font-size: 11px;
+  opacity: 0.65;
+  min-height: 14px;
+}
+
+.yt-notes-icon-btn {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #e8e8e8;
+  cursor: pointer;
+}
+
+.yt-notes-minimize-btn {
+  font-size: 1.4rem;
+  font-weight: 300;
+  line-height: 1;
+  padding-bottom: 2px;
+}
+
+.yt-notes-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.yt-notes-icon-btn:focus-visible {
+  outline: 2px solid rgba(62, 166, 255, 0.6);
+  outline-offset: 1px;
+}
+
+.yt-notes-textarea {
+  width: 100%;
+  min-height: 120px;
+  max-height: 28vh;
+  resize: vertical;
+  box-sizing: border-box;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  line-height: 1.45;
+}
+
+.yt-notes-textarea:focus {
+  outline: 2px solid rgba(62, 166, 255, 0.5);
+  outline-offset: 1px;
+}
+
+.yt-notes-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.yt-notes-save {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  background: #3ea6ff;
+  color: #0d0d0d;
+  font-weight: 600;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.yt-notes-save:hover {
+  filter: brightness(1.08);
+}
+
+.yt-notes-save:active {
+  transform: scale(0.98);
+}

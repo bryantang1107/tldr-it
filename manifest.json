@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "TLDR-IT",
+  "version": "1.0.0",
+  "description": "Save a personal summary per video using localStorage (no TTL).",
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*", "https://youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"]
+    }
+  ],
+  "icons": {
+    "16": "icons/note.png",
+    "32": "icons/note.png",
+    "48": "icons/note.png",
+    "128": "icons/note.png"
+  }
+}
