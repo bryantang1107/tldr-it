@@ -11,6 +11,8 @@
   var statusEl = null;
   var statusTimer = null;
   var currentVideoId = null;
+  var autosaveTimer = null;
+  var AUTOSAVE_DEBOUNCE_MS = 1000;
 
   function getVideoIdFromUrl() {
     try {
@@ -99,6 +101,36 @@
     }
   }
 
+  function flushPendingSave() {
+    if (autosaveTimer) {
+      window.clearTimeout(autosaveTimer);
+      autosaveTimer = null;
+    }
+    if (currentVideoId && textarea) {
+      saveNote(currentVideoId, textarea.value);
+    }
+  }
+
+  function runDebouncedSave() {
+    if (!currentVideoId || !textarea) {
+      return;
+    }
+    var ok = saveNote(currentVideoId, textarea.value);
+    if (ok) {
+      setStatus('Saved.');
+    }
+  }
+
+  function scheduleAutosave() {
+    if (autosaveTimer) {
+      window.clearTimeout(autosaveTimer);
+    }
+    autosaveTimer = window.setTimeout(function () {
+      autosaveTimer = null;
+      runDebouncedSave();
+    }, AUTOSAVE_DEBOUNCE_MS);
+  }
+
   function noteIconSvg() {
     var ns = 'http://www.w3.org/2000/svg';
     var svg = document.createElementNS(ns, 'svg');
@@ -185,6 +217,7 @@
     minimizeBtn.textContent = '\u2212';
 
     minimizeBtn.addEventListener('click', function () {
+      flushPendingSave();
       setMinimizedPreference(true);
       fab.focus();
     });
@@ -200,34 +233,12 @@
     );
     textarea.setAttribute('spellcheck', 'true');
 
-    var actions = document.createElement('div');
-    actions.className = 'yt-notes-actions';
-
-    var saveBtn = document.createElement('button');
-    saveBtn.type = 'button';
-    saveBtn.className = 'yt-notes-save';
-    saveBtn.textContent = 'Save';
-
-    saveBtn.addEventListener('click', function () {
-      if (!currentVideoId) {
-        return;
-      }
-      var ok = saveNote(currentVideoId, textarea.value);
-      setStatus(ok ? 'Saved.' : '');
+    textarea.addEventListener('input', function () {
+      scheduleAutosave();
     });
-
-    textarea.addEventListener('keydown', function (e) {
-      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-        e.preventDefault();
-        saveBtn.click();
-      }
-    });
-
-    actions.appendChild(saveBtn);
 
     panel.appendChild(header);
     panel.appendChild(textarea);
-    panel.appendChild(actions);
 
     wrap.appendChild(panel);
     wrap.appendChild(fab);
@@ -239,6 +250,7 @@
 
   function syncToVideo() {
     ensureUi();
+    flushPendingSave();
     var id = getVideoIdFromUrl();
     currentVideoId = id;
 
@@ -254,6 +266,8 @@
   }
 
   syncToVideo();
+
+  window.addEventListener('pagehide', flushPendingSave);
 
   window.addEventListener('popstate', syncToVideo);
 

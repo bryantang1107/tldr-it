@@ -140,28 +140,3 @@
   outline: 2px solid rgba(62, 166, 255, 0.5);
   outline-offset: 1px;
 }
-
-.yt-notes-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-}
-
-.yt-notes-save {
-  padding: 8px 14px;
-  border-radius: 8px;
-  border: none;
-  background: #3ea6ff;
-  color: #0d0d0d;
-  font-weight: 600;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.yt-notes-save:hover {
-  filter: brightness(1.08);
-}
-
-.yt-notes-save:active {
-  transform: scale(0.98);
-}
